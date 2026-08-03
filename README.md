@@ -61,8 +61,13 @@ handsfieldCoefficients/     Handsfield et al. (2014) muscle-volume regression
                            project's own FITTED regression output for
                            distribution, not Handsfield's source coefficients.
 Results/<model>/            generated outputs (sampleLog.csv, discreteVariables/,
-                           LinearModels/) -- not committed source, regenerate via
-                           the pipeline below.
+                           LinearModels/). Committed so the already-fitted models
+                           (currently Rajagopal2023) are usable straight from a
+                           clone -- LinearModels/MTU_muscle_coefficients.csv is
+                           what optimisedModelMTU.m and minimalDeployment/ actually
+                           consume; discreteVariables/ + sampleLog.csv are the raw
+                           training samples, kept for reproducibility/re-fitting
+                           without re-running the pipeline below from scratch.
 ```
 
 ## Quick start: run the pipeline for an existing model (Rajagopal2023)

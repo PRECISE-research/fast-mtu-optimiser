@@ -1,10 +1,6 @@
 # Claude Code session tooling state -- not part of the project
 .claude/
 
-# Generated pipeline output -- regenerate via runTrainingPipeline(cfg)/runFitting(cfg),
-# see README.md ("not committed source")
-Results/
-
 # OpenSim's own log output -- regenerates on every Model load, pure noise
 opensim.log
 **/opensim.log
