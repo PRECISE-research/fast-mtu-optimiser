@@ -19,14 +19,10 @@ scaled model instead of re-running the optimizer per subject.
 
 ## MATLAB and Python
 
-This pipeline exists in two functionally-equivalent implementations, kept
-side by side:
-- **[`matlab/`](matlab/) (MATLAB)** -- the original implementation, documented
-  below.
-- **[`python/`](python/README.md) (Python)** -- a full port using the real
-  OpenSim Python API, with its own conda environment setup and user guide,
-  and cross-checked against live MATLAB runs (see `python/README.md`'s
-  "Verification against MATLAB" section for exact numbers).
+This pipeline is available in two implementations, kept side by side:
+- **[`matlab/`](matlab/)** -- documented below.
+- **[`python/`](python/README.md)** -- uses the OpenSim Python API; see its
+  own README for installation and usage.
 
 Both read/write the same `Results/<model>/` file layout, so either can pick
 up training data or a fitted model the other produced. Everything below
