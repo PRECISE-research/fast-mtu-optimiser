@@ -1,4 +1,4 @@
-function T = extractMuscleParams(refCache, finalModel, muscleNames)
+﻿function T = extractMuscleParams(refCache, finalModel, muscleNames)
 % EXTRACTMUSCLEPARAMS  One-row table of per-muscle discrete outputs for a
 % single (scaled -> optimized) sample:
 %   <muscle>_Fopt   OptimalFiberLength (m, native OpenSim units) from finalModel
@@ -16,8 +16,8 @@ function T = extractMuscleParams(refCache, finalModel, muscleNames)
 % MaxIsometricForce is NOT extracted here: strength scaling is no longer
 % fitted as a regression (Handsfield strength scaling is a fast, closed-form
 % calculation already -- it never needed a surrogate). See
-% code/deployment/optimisedModelMTU.m, which calls
-% code/strength/scaleStrengthHandsfield.m directly instead.
+% matlab/deployment/optimisedModelMTU.m, which calls
+% matlab/strength/scaleStrengthHandsfield.m directly instead.
 
 finalMuscles = finalModel.getMuscles();
 

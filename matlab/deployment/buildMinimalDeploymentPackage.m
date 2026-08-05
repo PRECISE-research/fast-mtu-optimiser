@@ -1,4 +1,4 @@
-function buildMinimalDeploymentPackage(cfg)
+﻿function buildMinimalDeploymentPackage(cfg)
 % BUILDMINIMALDEPLOYMENTPACKAGE  (Re)builds minimalDeployment/coefficients/<cfg.modelName>/
 % from a fitted model's config + its fitted coefficients, for distribution via
 % minimalDeployment/matlab/optimiseModelMTU.m and
@@ -12,7 +12,7 @@ function buildMinimalDeploymentPackage(cfg)
 %   MTU_muscle_coefficients.csv           <- copied from Results/<model>/LinearModels/
 %   handsfieldRegressionCoefficients.csv  <- converted from cfg.handsfieldCoeffFile (xlsx),
 %                                             names cleaned the same way
-%                                             code/strength/scaleStrengthHandsfield.m does,
+%                                             matlab/strength/scaleStrengthHandsfield.m does,
 %                                             so the deployed package never needs an xlsx
 %                                             reader (Python's standard library has none).
 %   referenceModel.osim                   <- copied from cfg.referenceModelPath
@@ -33,7 +33,7 @@ function buildMinimalDeploymentPackage(cfg)
 % "Currently supported models", and check this by hand before trusting the
 % packaged output for a genuinely new model.
 
-outDir = fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))), ... % code/deployment/.. -> code/.. -> project root
+outDir = fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))), ... % matlab/deployment/.. -> matlab/.. -> project root
     'minimalDeployment', 'coefficients', cfg.modelName);
 if ~isfolder(outDir), mkdir(outDir); end
 

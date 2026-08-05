@@ -1,14 +1,14 @@
-function optimisedModelMTU(scaledModel, modelType, height, mass, optMTU, scaleStrength, plotResults)
+﻿function optimisedModelMTU(scaledModel, modelType, height, mass, optMTU, scaleStrength, plotResults)
 % OPTIMISEDMODELMTU  Applies both muscle-parameter processes to an
 % already-scaled OpenSim model in one call, and PRINTS the result alongside
 % the input model (no return value):
 %
 %   optMTU        - instant regression-based replacement for the slow
 %                    LucasOptimizer: applies the fitted linear surrogate from
-%                    code/runFitting.m (Results/<model>/LinearModels/MTU_muscle_coefficients.csv)
+%                    matlab/runFitting.m (Results/<model>/LinearModels/MTU_muscle_coefficients.csv)
 %                    to set OptimalFiberLength/TendonSlackLength.
 %   scaleStrength - Handsfield strength scaling, applied DIRECTLY via
-%                    code/strength/scaleStrengthHandsfield.m (not a
+%                    matlab/strength/scaleStrengthHandsfield.m (not a
 %                    regression -- Handsfield's volume/force calculation is
 %                    already a fast, closed-form formula, so a surrogate
 %                    would only add approximation error for no speed
@@ -45,7 +45,7 @@ function optimisedModelMTU(scaledModel, modelType, height, mass, optMTU, scaleSt
 %
 % scaledModel need not have been produced by this project's own
 % scaleModelManual.m -- scale factors are *recovered* from scaledModel's own
-% geometry (code/deployment/inferScaleFactors.m), so any model scaled from
+% geometry (matlab/deployment/inferScaleFactors.m), so any model scaled from
 % the same generic model (standard marker-based ScaleTool scaling included)
 % works. MTU coefficients were fit on the right leg only (see
 % ProjectInstructions.txt); optMTU applies them to both legs, using each
@@ -53,7 +53,7 @@ function optimisedModelMTU(scaledModel, modelType, height, mass, optMTU, scaleSt
 % (assumes bilateral symmetry of the muscle-parameter-vs-scale-factor
 % relationship, not that the two sides are scaled identically -- verified
 % against a model with deliberately asymmetric left/right scale factors, see
-% code/deployment/inferScaleFactors.m). scaleStrength processes both legs'
+% matlab/deployment/inferScaleFactors.m). scaleStrength processes both legs'
 % actual muscles directly (no fitted relationship involved, so no
 % left/right-symmetry assumption either).
 %
@@ -71,8 +71,8 @@ function optimisedModelMTU(scaledModel, modelType, height, mass, optMTU, scaleSt
 % coordinate's own model-defined range) -- "mobilised separately". At each
 % point, normalized fiber length is recorded (activation=1,
 % equilibrateMuscles, matching this project's existing sampling convention --
-% see code/optimizer/sampleGroupedMuscleQuantities.m) for every RIGHT-LEG
-% muscle that spans that coordinate (via code/optimizer/groupMusclesByJoints.m
+% see matlab/optimizer/sampleGroupedMuscleQuantities.m) for every RIGHT-LEG
+% muscle that spans that coordinate (via matlab/optimizer/groupMusclesByJoints.m
 % -- same joint/DOF resolution used to build the training grid, so "relevant"
 % here means the same thing it does everywhere else in this pipeline; e.g.
 % only hip-spanning muscles for the hip_flexion figure), for both the input
@@ -182,7 +182,7 @@ end
 function T = readCoeffTable(filePath)
 if ~isfile(filePath)
     error('optimisedModelMTU:noCoeffFile', ...
-        'Fitted coefficient file not found: %s -- run code/runTrainingPipeline.m then code/runFitting.m first.', filePath);
+        'Fitted coefficient file not found: %s -- run matlab/runTrainingPipeline.m then matlab/runFitting.m first.', filePath);
 end
 T = readtable(filePath, 'ReadRowNames', true);
 end

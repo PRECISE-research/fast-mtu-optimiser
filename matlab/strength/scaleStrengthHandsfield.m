@@ -1,4 +1,4 @@
-function [model, muscleInfo] = scaleStrengthHandsfield(cfg, model, height, mass, muscleNames)
+﻿function [model, muscleInfo] = scaleStrengthHandsfield(cfg, model, height, mass, muscleNames)
 % SCALESTRENGTHHANDSFIELD  Handsfield et al. (2014) muscle-volume-based strength
 % scaling, adapted from scaleStrengthHandsfiedReg_EM.m with three changes:
 %
@@ -14,7 +14,7 @@ function [model, muscleInfo] = scaleStrengthHandsfield(cfg, model, height, mass,
 % 3. Takes the muscle list to process as an explicit muscleNames argument
 %    instead of deriving it internally (it used to always call
 %    getLegMuscleNames(cfg, model), i.e. right leg only) -- so callers control
-%    scope. code/deployment/optimisedModelMTU.m passes BOTH legs' muscle
+%    scope. matlab/deployment/optimisedModelMTU.m passes BOTH legs' muscle
 %    names in one call: recalculateMuscleVolumes_EM.m's multi-segment
 %    redistribution (addmag/glmax/glmed/glmin/edl/ehl/per...) already
 %    disambiguates sides by each name's last character, exactly like the

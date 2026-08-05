@@ -1,4 +1,4 @@
-# MTU Discrete Surrogates -- Minimal Deployment
+﻿# MTU Discrete Surrogates -- Minimal Deployment
 
 Apply a pre-fitted linear surrogate to an already-scaled OpenSim model to set
 `OptimalFiberLength`/`TendonSlackLength` (replacing the slow LucasOptimizer)
@@ -9,7 +9,7 @@ Both the MATLAB and Python versions read and edit the `.osim` file directly
 as XML instead of simulating with OpenSim. That means there's no way to run
 `equilibrateMuscles` or query muscle geometry dynamically, so **there is no
 plotting here** -- if you need the diagnostic ROM/fiber-length plots, use
-`code/deployment/optimisedModelMTU.m` in the full repo (requires MATLAB +
+`matlab/deployment/optimisedModelMTU.m` in the full repo (requires MATLAB +
 OpenSim installed) instead. Everything else -- the regression application and
 Handsfield strength scaling -- is verified to produce **bit-identical**
 results to the full-repo version (cross-checked against real scaled test
@@ -131,7 +131,7 @@ runFitting(cfg);
 buildMinimalDeploymentPackage(cfg);  % writes coefficients/<modelType>/ here
 ```
 See the parent repo's top-level `README.md` ("Adding a new OpenSim model")
-for the full walkthrough, and `code/deployment/buildMinimalDeploymentPackage.m`'s
+for the full walkthrough, and `matlab/deployment/buildMinimalDeploymentPackage.m`'s
 header for exactly what it writes. Note this package's XML parsing assumes
 the OpenSim 4.x `Frames`-based `.osim` schema (`<PhysicalOffsetFrame>`,
 `<socket_parent_frame>`, etc.), with every relevant frame attached directly

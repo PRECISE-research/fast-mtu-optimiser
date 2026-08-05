@@ -1,8 +1,8 @@
-function cfg = config_gait2392()
+﻿function cfg = config_gait2392()
 % CONFIG_GAIT2392  gait2392 counterpart to config_Rajagopal2023.m -- drafted to
 % demonstrate the pipeline generalizes to a second model, per your request,
 % but NOT executed yet (Rajagopal2023 runs first). Everything in
-% code/runTrainingPipeline.m, code/optimizer/*, code/fitting/* is unchanged;
+% matlab/runTrainingPipeline.m, matlab/optimizer/*, matlab/fitting/* is unchanged;
 % only this file differs from config_Rajagopal2023.m.
 %
 % Differences from Rajagopal2023 worth flagging before this is ever run:
@@ -63,8 +63,8 @@ cfg.jointColumnMap = containers.Map( ...
 cfg.scaleColumnOrder = {'pelvis_X','pelvis_Y','pelvis_Z','femur_r','tibia_r','foot_r'};
 
 % Height/Mass are NOT sampled here -- see config_Rajagopal2023.m's comment:
-% strength scaling is applied directly (code/strength/scaleStrengthHandsfield.m
-% via code/deployment/optimisedModelMTU.m), not fit as a regression.
+% strength scaling is applied directly (matlab/strength/scaleStrengthHandsfield.m
+% via matlab/deployment/optimisedModelMTU.m), not fit as a regression.
 %
 % cfg.ranges here is RELATIVE to cfg.modelSizeRange, not absolute -- see
 % config_Rajagopal2023.m's comment for the full explanation. Final scale

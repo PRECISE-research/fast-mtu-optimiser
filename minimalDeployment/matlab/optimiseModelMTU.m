@@ -1,6 +1,6 @@
-function optimiseModelMTU(scaledModelPath, modelType, height, mass, optMTU, scaleStrength, coeffDir)
+﻿function optimiseModelMTU(scaledModelPath, modelType, height, mass, optMTU, scaleStrength, coeffDir)
 % OPTIMISEMODELMTU  Standalone version of the parent project's
-% code/deployment/optimisedModelMTU.m: applies a pre-fitted linear surrogate
+% matlab/deployment/optimisedModelMTU.m: applies a pre-fitted linear surrogate
 % for muscle-parameter (OptimalFiberLength/TendonSlackLength) optimization
 % and/or Handsfield strength scaling to an already-scaled OpenSim model.
 %
@@ -10,7 +10,7 @@ function optimiseModelMTU(scaledModelPath, modelType, height, mass, optMTU, scal
 % equilibrateMuscles or query muscle geometry dynamically, so unlike the
 % full-repo version, THIS script cannot produce diagnostic ROM/fiber-length
 % plots -- only the .osim output and a text change report. If you have the
-% full repo and OpenSim installed, use code/deployment/optimisedModelMTU.m
+% full repo and OpenSim installed, use matlab/deployment/optimisedModelMTU.m
 % instead for that extra capability; this file is for distributing to people
 % who only need to apply an already-fitted model and don't want the whole
 % pipeline or an OpenSim install.
@@ -43,7 +43,7 @@ function optimiseModelMTU(scaledModelPath, modelType, height, mass, optMTU, scal
 %
 % Scale factors are recovered from scaledModelPath's own joint-offset
 % geometry (comparing against referenceModel.osim), the same approach as
-% code/deployment/inferScaleFactors.m, just reimplemented by walking the
+% matlab/deployment/inferScaleFactors.m, just reimplemented by walking the
 % joint's <socket_parent_frame>/<socket_child_frame> to the matching
 % <PhysicalOffsetFrame>'s <translation> instead of calling
 % Joint.getParentFrame().findTransformInBaseFrame() -- valid because every
@@ -225,7 +225,7 @@ end
 end
 
 % ======================================================================
-% Regression application (mirrors code/deployment/optimisedModelMTU.m)
+% Regression application (mirrors matlab/deployment/optimisedModelMTU.m)
 % ======================================================================
 
 function names = rightMuscleNamesFromCoeffTable(coeffFile)
@@ -302,7 +302,7 @@ end
 end
 
 % ======================================================================
-% Handsfield strength scaling (mirrors code/strength/scaleStrengthHandsfield.m
+% Handsfield strength scaling (mirrors matlab/strength/scaleStrengthHandsfield.m
 % and recalculateMuscleVolumes_EM.m; ported to work on the XML DOM instead of
 % a live Model, and to take an explicit muscleNames list like the full-repo
 % version does)

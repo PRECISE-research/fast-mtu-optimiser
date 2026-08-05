@@ -1,7 +1,7 @@
-function runFitting(cfg)
-% RUNFITTING  Loads every code/runTrainingPipeline.m output row from
+﻿function runFitting(cfg)
+% RUNFITTING  Loads every matlab/runTrainingPipeline.m output row from
 % Results/<model>/discreteVariables/*.csv, fits the linear surrogates
-% (code/fitting/fitLinearSurrogates.m), and writes the deliverable files in
+% (matlab/fitting/fitLinearSurrogates.m), and writes the deliverable files in
 % the same format as ExampleOutputs/:
 %   Results/<model>/LinearModels/MTU_muscle_coefficients.csv
 %   Results/<model>/LinearModels/pennAngles.csv
@@ -10,11 +10,11 @@ function runFitting(cfg)
 % simulation pipeline.
 %
 % No MaxIso_muscle_coefficients.csv: strength scaling is applied directly via
-% code/strength/scaleStrengthHandsfield.m (called from
-% code/deployment/optimisedModelMTU.m), not fit as a regression here.
+% matlab/strength/scaleStrengthHandsfield.m (called from
+% matlab/deployment/optimisedModelMTU.m), not fit as a regression here.
 
 projectRoot = fileparts(fileparts(mfilename('fullpath')));
-codeRoot = fullfile(projectRoot, 'code'); % includes code/vendor/lucas_optimiser via genpath below
+codeRoot = fullfile(projectRoot, 'matlab'); % includes matlab/vendor/lucas_optimiser via genpath below
 addpath(projectRoot);
 addpath(genpath(codeRoot));
 

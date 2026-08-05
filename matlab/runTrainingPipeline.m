@@ -1,17 +1,17 @@
-function runTrainingPipeline(cfg, mode)
+﻿function runTrainingPipeline(cfg, mode)
 % RUNTRAININGPIPELINE  Config-driven orchestrator: generate LHS samples, then
 % for each one -- scale -> optimize (cached) -> extract -- in parallel via
 % parfor, writing one small CSV row per sample plus a
 % sampleLog.csv (always kept, regardless of cfg.keepIntermediateModels, so any
 % sample can be regenerated deterministically later). This is the "repeat the
 % process for any future model" entry point: only cfg changes per model
-% (see code/config/config_Rajagopal2023.m and config_gait2392.m); this file
+% (see matlab/config/config_Rajagopal2023.m and config_gait2392.m); this file
 % doesn't reference Rajagopal- or gait2392-specific names anywhere.
 %
 %   mode = 'resume' (default if omitted) -- only generates SampleIDs whose
 %     discreteVariables/sample_<id>.csv doesn't already exist (e.g. an
 %     earlier run only finished 31 of 100 samples: this generates just the
-%     other 69). code/determineSamplesToProcess.m also checks each existing
+%     other 69). matlab/determineSamplesToProcess.m also checks each existing
 %     sample's recorded scale factors against what cfg would produce for
 %     that SampleID right now, and regenerates (with a warning) any that
 %     don't match -- guards against silently mixing samples from an earlier
@@ -22,7 +22,7 @@ function runTrainingPipeline(cfg, mode)
 % If every sample already exists and is consistent, this returns immediately
 % without building the reference cache or starting a parallel pool.
 %
-% Fitting (code/fitting/fitLinearSurrogates.m) is a separate, later step --
+% Fitting (matlab/fitting/fitLinearSurrogates.m) is a separate, later step --
 % kept decoupled so a partially-completed or interrupted run's data can still
 % be loaded and fit without rerunning the (expensive) sampling.
 %
@@ -48,7 +48,7 @@ if nargin < 2 || isempty(mode)
 end
 
 projectRoot = fileparts(fileparts(mfilename('fullpath')));
-codeRoot = fullfile(projectRoot, 'code'); % includes code/vendor/lucas_optimiser via genpath below
+codeRoot = fullfile(projectRoot, 'matlab'); % includes matlab/vendor/lucas_optimiser via genpath below
 addpath(projectRoot);
 addpath(genpath(codeRoot));
 

@@ -1,4 +1,4 @@
-function validateOptimizer(cfg, refCache, testModelPaths)
+﻿function validateOptimizer(cfg, refCache, testModelPaths)
 % VALIDATEOPTIMIZER  Runs both the original optim_algorithm\optimMuscleParams_os4.m
 % (untouched baseline) and optimMuscleParams_cached.m on each model in
 % testModelPaths, and reports per-muscle max absolute/relative differences in
@@ -6,7 +6,7 @@ function validateOptimizer(cfg, refCache, testModelPaths)
 % each. refCache must already be built (buildReferenceCache.m) for the same
 % cfg.referenceModelPath/N_eval as these test models were scaled from.
 
-codeRoot = fileparts(fileparts(mfilename('fullpath'))); % code/optimizer/.. -> code/
+codeRoot = fileparts(fileparts(mfilename('fullpath'))); % matlab/optimizer/.. -> matlab/
 addpath(fullfile(codeRoot, 'vendor', 'lucas_optimiser')); % optimMuscleParams_os4.m and its dependencies
 import org.opensim.modeling.*
 

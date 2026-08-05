@@ -1,4 +1,4 @@
-# MTU Discrete-Variable Linear Surrogates
+﻿# MTU Discrete-Variable Linear Surrogates
 
 Replaces two slow, per-subject OpenSim post-scaling processes with fast linear
 regression surrogates fit once per generic model:
@@ -9,7 +9,7 @@ regression surrogates fit once per generic model:
 2. **Handsfield strength scaling** -- sets `MaxIsometricForce` from subject
    height/mass and Handsfield et al. (2014) muscle-volume regression. This
    one stays a fast, closed-form calculation applied directly (never needed a
-   surrogate -- see `code/strength/scaleStrengthHandsfield.m`).
+   surrogate -- see `matlab/strength/scaleStrengthHandsfield.m`).
 
 The workflow: randomly scale many copies of a generic OpenSim model, run the
 real (but vectorized/cached, see below) optimizer on each, fit a linear (or,
@@ -17,10 +17,30 @@ where justified, quadratic) model of each muscle's optimized parameters
 against the body scale factors, then apply that fit **instantly** to any new
 scaled model instead of re-running the optimizer per subject.
 
+## MATLAB and Python
+
+This pipeline exists in two functionally-equivalent implementations, kept
+side by side:
+- **[`matlab/`](matlab/) (MATLAB)** -- the original implementation, documented
+  below.
+- **[`python/`](python/README.md) (Python)** -- a full port using the real
+  OpenSim Python API, with its own conda environment setup and user guide,
+  and cross-checked against live MATLAB runs (see `python/README.md`'s
+  "Verification against MATLAB" section for exact numbers).
+
+Both read/write the same `Results/<model>/` file layout, so either can pick
+up training data or a fitted model the other produced. Everything below
+this point documents the MATLAB pipeline; see `python/README.md` for the
+Python equivalent of every command shown here.
+
+(`minimalDeployment/` is a separate, smaller thing: standalone MATLAB +
+Python scripts that only *apply* an already-fitted model, without the
+OpenSim API or the rest of this repo -- see its own README.)
+
 ## Repo layout
 
 ```
-code/
+matlab/
   config/                  per-model config -- config_Rajagopal2023.m, config_gait2392.m.
                            The ONLY files that should differ between models; see
                            "Adding a new OpenSim model" below.
@@ -39,7 +59,7 @@ code/
                            (inferScaleFactors.m), and building the standalone
                            minimalDeployment/ package (buildMinimalDeploymentPackage.m)
   vendor/lucas_optimiser/  untouched third-party baseline, kept ONLY as the
-                           correctness reference for code/optimizer/ (Apache 2.0
+                           correctness reference for matlab/optimizer/ (Apache 2.0
                            -- see LICENSE.txt/NOTICE.txt there)
   runTrainingPipeline.m    orchestrates: LHS sample -> scale -> optimize -> extract,
                            in parallel (parfor), resumable
@@ -52,7 +72,7 @@ minimalDeployment/          standalone MATLAB + Python packages that apply an
 models/                     generic (unscaled) reference .osim models --
                            RajagopalLaiUhlrich2023.osim, gait2392.osim.
                            Referenced by cfg.referenceModelPath in
-                           code/config/config_<model>.m.
+                           matlab/config/config_<model>.m.
 handsfieldCoefficients/     Handsfield et al. (2014) muscle-volume regression
                            coefficients (xlsx, one file per model's muscle
                            naming convention). Referenced by
@@ -77,7 +97,7 @@ cfg = config_Rajagopal2023();
 runTrainingPipeline(cfg);   % -> Results/Rajagopal2023/discreteVariables/sample_<id>.csv (resumable)
 runFitting(cfg);            % -> Results/Rajagopal2023/LinearModels/MTU_muscle_coefficients.csv + diagnostics
 ```
-See `code/main.m` for a complete working example, including applying the result.
+See `matlab/main.m` for a complete working example, including applying the result.
 
 ### `runTrainingPipeline` resume behavior
 
@@ -104,7 +124,7 @@ OpenSim `Model` loads, so peak memory scales roughly with worker count.
 optimisedModelMTU(scaledModelPath, 'Raja', height, mass, true, true, false)
 ```
 Full docs in the function's own header comment
-(`code/deployment/optimisedModelMTU.m`). Writes
+(`matlab/deployment/optimisedModelMTU.m`). Writes
 `<input>_optN<N_eval>[_strengthAdj].osim` next to the input file, a
 `<output>_diagnostics/changeReport.txt` (per-muscle before/after value and %
 change), and, with the 7th argument `plotResults=true`, diagnostic
@@ -125,12 +145,12 @@ below for how to add a model's coefficients to that package once fitted.
 
 ## Adding a new OpenSim model
 
-Everything in `code/optimizer/`, `code/scaling/`, `code/fitting/`,
-`code/strength/`, `code/deployment/`, and `runTrainingPipeline.m`/`runFitting.m`
+Everything in `matlab/optimizer/`, `matlab/scaling/`, `matlab/fitting/`,
+`matlab/strength/`, `matlab/deployment/`, and `runTrainingPipeline.m`/`runFitting.m`
 is model-agnostic -- it derives what it needs (which muscles exist, which
 joints they span, coordinate ranges) from the model file and from `cfg`
-itself. Adding a model means writing one new `code/config/config_<model>.m`,
-nothing else. Use `code/config/config_gait2392.m` as a second worked example
+itself. Adding a model means writing one new `matlab/config/config_<model>.m`,
+nothing else. Use `matlab/config/config_gait2392.m` as a second worked example
 (drafted but not yet run/trained) alongside `config_Rajagopal2023.m`.
 
 ### `cfg` fields to set
@@ -150,7 +170,7 @@ nothing else. Use `code/config/config_gait2392.m` as a second worked example
    `name`, `bodies` (OpenSim body names it's applied to), `axis` (`'X'`/`'Y'`/`'Z'`
    for an anisotropic single-axis factor like the pelvis, `'XYZ'` for an
    isotropic one), `measureJoint`/`measureFrame` (`'parent'`/`'child'`) -- the
-   joint whose offset-frame geometry `code/deployment/inferScaleFactors.m`
+   joint whose offset-frame geometry `matlab/deployment/inferScaleFactors.m`
    uses to *recover* this group's scale factor from an arbitrary already-scaled
    model after the fact. Pick a joint rigidly attached to the body being
    measured, on the side that doesn't move as a *different* scaleGroup's body
@@ -169,7 +189,7 @@ nothing else. Use `code/config/config_gait2392.m` as a second worked example
    (`containers.Map`, joint name -> cell array of `scaleColumnOrder` entries),
    which scale factors are relevant. Used both to group muscles for the
    optimizer's grid sampling and to decide which columns are non-zero in each
-   muscle's fitted regression row (`code/fitting/getRelevantScaleColumns.m`).
+   muscle's fitted regression row (`matlab/fitting/getRelevantScaleColumns.m`).
    Derive from the model's own joint chain (pelvis -> femur -> tibia -> foot).
 8. **`scaleColumnOrder`** -- the fixed column layout every fitted coefficient
    row gets zero-padded to = the right-side `scaleGroups` names, in order.
@@ -197,8 +217,8 @@ refCache = buildReferenceCache(cfg);
 validateOptimizer(cfg, refCache, {testModelPath1, testModelPath2});
 ```
 This reports per-muscle max absolute/relative OFL/TSL differences between
-`code/vendor/lucas_optimiser/optimMuscleParams_os4.m` (untouched original) and
-`code/optimizer/optimMuscleParams_cached.m` (the vectorized version everything
+`matlab/vendor/lucas_optimiser/optimMuscleParams_os4.m` (untouched original) and
+`matlab/optimizer/optimMuscleParams_cached.m` (the vectorized version everything
 else uses) -- expect agreement to ~1e-6 or better before trusting a full
 `cfg.N`-sample run.
 
@@ -236,5 +256,5 @@ output; if the schema doesn't match, either generalize the frame-walking in
 `minimalDeployment/matlab/optimiseModelMTU.m`/`python/optimise_model_mtu.py`
 (it would need to walk a full parent-frame chain, i.e. reimplement
 `findTransformInBaseFrame()`, not just read one `<translation>`), or
-distribute `code/deployment/optimisedModelMTU.m` instead for that model
+distribute `matlab/deployment/optimisedModelMTU.m` instead for that model
 (requires the recipient to have OpenSim + this repo).

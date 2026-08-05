@@ -1,4 +1,4 @@
-function [mtuTable, residuals] = fitLinearSurrogates(cfg, refModel, dataTable, muscleNames)
+﻿function [mtuTable, residuals] = fitLinearSurrogates(cfg, refModel, dataTable, muscleNames)
 % FITLINEARSUROGATES  Generalizes fitLM_DiscreteVariables.m from its two
 % hardcoded DOF3_muscles/DOF4_muscles lists (hip-spanning muscles only) to any
 % muscle set: relevant predictors are derived per muscle from the model itself
@@ -8,8 +8,8 @@ function [mtuTable, residuals] = fitLinearSurrogates(cfg, refModel, dataTable, m
 % Fits OptimalFiberLength (Fopt) and TendonSlackLength (Tsl) only -- strength
 % (MaxIsometricForce) is no longer fit as a regression here: Handsfield
 % strength scaling is a fast, closed-form calculation and never needed a
-% surrogate, so code/deployment/optimisedModelMTU.m calls
-% code/strength/scaleStrengthHandsfield.m directly instead.
+% surrogate, so matlab/deployment/optimisedModelMTU.m calls
+% matlab/strength/scaleStrengthHandsfield.m directly instead.
 %
 % Per muscle/output, fits BOTH a purely linear model and a linear+quadratic
 % model (squared term added for every relevant predictor) and picks whichever
@@ -25,7 +25,7 @@ function [mtuTable, residuals] = fitLinearSurrogates(cfg, refModel, dataTable, m
 %
 % dataTable: one row per sample, must contain every cfg.sampleColumnOrder
 % column (pelvis_X..foot_r) plus, per muscle, <name>_Fopt, <name>_Tsl columns
-% (see code/extraction/extractMuscleParams.m).
+% (see matlab/extraction/extractMuscleParams.m).
 %
 % Returns mtuTable in the same layout as ExampleOutputs/MTU_muscle_coefficients.csv,
 % extended with squared-term columns (suffix _sq, zero for every predictor

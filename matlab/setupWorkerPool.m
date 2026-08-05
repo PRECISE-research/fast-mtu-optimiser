@@ -1,5 +1,5 @@
-function pool = setupWorkerPool(cfg)
-% SETUPWORKERPOOL  Starts/resizes the parallel pool code/runTrainingPipeline.m
+﻿function pool = setupWorkerPool(cfg)
+% SETUPWORKERPOOL  Starts/resizes the parallel pool matlab/runTrainingPipeline.m
 % uses to cfg.maxWorkers if set. Each parfor worker is a full separate
 % MATLAB process (its own MATLAB+JVM baseline, plus a broadcast copy of the
 % reference cache, plus fresh OpenSim Model loads per sample) -- peak memory

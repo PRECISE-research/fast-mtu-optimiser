@@ -1,5 +1,5 @@
-#!/usr/bin/env python3
-"""Standalone version of the parent project's code/deployment/optimisedModelMTU.m:
+﻿#!/usr/bin/env python3
+"""Standalone version of the parent project's matlab/deployment/optimisedModelMTU.m:
 applies a pre-fitted linear surrogate for muscle-parameter (OptimalFiberLength/
 TendonSlackLength) optimization and/or Handsfield strength scaling to an
 already-scaled OpenSim model.
@@ -10,7 +10,7 @@ It reads and edits the .osim file directly as XML rather than simulating with
 OpenSim, so unlike the full-repo version it CANNOT produce diagnostic
 ROM/fiber-length plots (that needs equilibrateMuscles from the OpenSim API) --
 only the .osim output and a text change report. If you have the full repo and
-OpenSim's MATLAB API installed, use code/deployment/optimisedModelMTU.m
+OpenSim's MATLAB API installed, use matlab/deployment/optimisedModelMTU.m
 instead for that extra capability; this file is for distributing to people
 who only need to apply an already-fitted model and don't want the whole
 pipeline or an OpenSim install.
@@ -36,7 +36,7 @@ recovered scale factors, exactly as in the full-repo version).
 
 Scale factors are recovered from the input model's own joint-offset geometry
 (comparing against the bundled referenceModel.osim), the same approach as
-code/deployment/inferScaleFactors.m, just reimplemented by walking the
+matlab/deployment/inferScaleFactors.m, just reimplemented by walking the
 joint's <socket_parent_frame>/<socket_child_frame> to the matching
 <PhysicalOffsetFrame>'s <translation> instead of calling
 Joint.getParentFrame().findTransformInBaseFrame() -- valid because every
@@ -219,7 +219,7 @@ def _measure_group_scale(scaled_jointset, ref_jointset, grp):
 
 
 # ======================================================================
-# Regression application (mirrors code/deployment/optimisedModelMTU.m)
+# Regression application (mirrors matlab/deployment/optimisedModelMTU.m)
 # ======================================================================
 
 def _read_coeff_table(coeff_file):
@@ -305,7 +305,7 @@ def _get_muscle_property(forceset, muscle_name, prop):
 
 
 # ======================================================================
-# Handsfield strength scaling (mirrors code/strength/scaleStrengthHandsfield.m
+# Handsfield strength scaling (mirrors matlab/strength/scaleStrengthHandsfield.m
 # and recalculateMuscleVolumes_EM.m; ported to work on the XML tree instead of
 # a live Model, and to take an explicit muscle_names list like the full-repo
 # version does)

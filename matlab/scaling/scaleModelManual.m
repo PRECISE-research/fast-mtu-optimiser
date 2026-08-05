@@ -1,4 +1,4 @@
-function scaledModel = scaleModelManual(cfg, sampleRow, outPath)
+﻿function scaledModel = scaleModelManual(cfg, sampleRow, outPath)
 % SCALEMODELMANUAL  Apply manual (non-marker-based) anisotropic/isotropic body
 % scaling to cfg.referenceModelPath per cfg.scaleGroups, using sample values in
 % sampleRow (a 1-row table containing every cfg.scaleColumnOrder column, e.g.
@@ -11,7 +11,7 @@ function scaledModel = scaleModelManual(cfg, sampleRow, outPath)
 % and that geometry actually changes: a 1.3x isotropic femur_r scale moved
 % glmax1_r's length from 0.1915 m to 0.2112 m). preserve_mass_distribution is
 % kept true: this pipeline only cares about geometric scaling here -- muscle
-% strength is applied separately (code/strength/scaleStrengthHandsfield.m).
+% strength is applied separately (matlab/strength/scaleStrengthHandsfield.m).
 %
 % IMPORTANT: exactly one Scale object is built per unique body, with all of
 % that body's cfg.scaleGroups contributions merged into one Vec3 first. The

@@ -1,7 +1,7 @@
-function cfg = config_Rajagopal2023()
+﻿function cfg = config_Rajagopal2023()
 % CONFIG_RAJAGOPAL2023  All model-specific settings for the RajagopalLaiUhlrich2023
 % MTU discrete-variable surrogate pipeline. This is the only file that should need
-% to change to point the pipeline (code/runTrainingPipeline.m, code/fitting/*) at a
+% to change to point the pipeline (matlab/runTrainingPipeline.m, matlab/fitting/*) at a
 % different model -- see config_gait2392.m for the second example.
 
 projectRoot = 'C:\Users\s5119675\Projects\MTU_discrete_surrogates';
@@ -16,7 +16,7 @@ cfg.muscleSuffix = '_r';
 
 % Right-leg muscle names to skip entirely (by their '_r' name) -- excluded
 % from training data generation, fitting, AND optimisedModelMTU.m (both legs)
-% since everything goes through code/config/getLegMuscleNames.m. Empty by
+% since everything goes through matlab/config/getLegMuscleNames.m. Empty by
 % default (process every leg muscle). Example: cfg.excludeMuscles = {'edl_r','ehl_r'};
 cfg.excludeMuscles = {'edl_r','ehl_r','fdl_r','fhl_r'};
 
@@ -28,7 +28,7 @@ cfg.excludeMuscles = {'edl_r','ehl_r','fdl_r','fhl_r'};
 % foot_r group (calcn_r/toes_r) per your correction -- keeps the ankle and knee
 % joint centers geometrically consistent with their neighbouring segments.
 %
-% measureJoint/measureFrame: used by code/deployment/inferScaleFactors.m to
+% measureJoint/measureFrame: used by matlab/deployment/inferScaleFactors.m to
 % *recover* a scale factor from an arbitrary already-scaled model (which
 % doesn't retain "this body was scaled by X" anywhere) by comparing, in the
 % named joint's measureFrame ('parent' or 'child') side, that frame's offset
@@ -80,15 +80,15 @@ cfg.scaleColumnOrder = {'pelvis_X','pelvis_Y','pelvis_Z','femur_r','tibia_r','fo
 % pelvis_X range=[0.9 1.10], a sample with modelSize=0.92 gets a final
 % pelvis_X of 0.92*[0.9 1.10] = [0.828 1.012], i.e. drawn from that interval.
 % All 7 values (model size + 6 relative factors) are drawn from one joint
-% Latin Hypercube (code/scaling/generateLHSSamples.m), so each is still
+% Latin Hypercube (matlab/scaling/generateLHSSamples.m), so each is still
 % evenly stratified over its own range.
 %
 % Flagged in the plan for the user to adjust if desired. Height/Mass are NOT
 % sampled here -- they were only ever predictors for the MaxIso (strength)
 % regression, which has been removed (Handsfield strength scaling is a fast
 % closed-form calculation and never needed a surrogate; see
-% code/deployment/optimisedModelMTU.m, which calls
-% code/strength/scaleStrengthHandsfield.m directly with the caller's actual
+% matlab/deployment/optimisedModelMTU.m, which calls
+% matlab/strength/scaleStrengthHandsfield.m directly with the caller's actual
 % height/mass instead). ---
 cfg.modelSizeRange = [0.85 1.15];
 
@@ -106,7 +106,7 @@ cfg.ranges = struct( ...
 cfg.sampleColumnOrder = cfg.scaleColumnOrder;
 
 % Per-coordinate joint range-of-motion overrides used by the optimizer's grid
-% sampling (code/optimizer/groupMusclesByJoints.m), keyed by OpenSim
+% sampling (matlab/optimizer/groupMusclesByJoints.m), keyed by OpenSim
 % Coordinate name, values in DEGREES (converted to radians internally, right
 % before use, to match OpenSim's own units -- degrees here since that's what
 % you actually think in when setting these), e.g. 'hip_flexion_r',
@@ -127,7 +127,7 @@ cfg.rngSeed         = 42;
 cfg.N_eval          = 12;      % matches original runLucasOptimizer.m default
 cfg.keepIntermediateModels = false;  % override per-run if needed
 
-% Caps the parfor pool runTrainingPipeline.m uses (code/runTrainingPipeline.m's
+% Caps the parfor pool runTrainingPipeline.m uses (matlab/runTrainingPipeline.m's
 % setupWorkerPool helper). Each worker is a full separate MATLAB process
 % (its own MATLAB+JVM baseline plus a broadcast copy of the reference cache
 % plus fresh OpenSim Model loads per sample) -- peak memory scales roughly

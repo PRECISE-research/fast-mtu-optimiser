@@ -1,4 +1,4 @@
-function [scaledModel, SimInfo] = optimMuscleParams_cached(refCache, targModelPath)
+﻿function [scaledModel, SimInfo] = optimMuscleParams_cached(refCache, targModelPath)
 % OPTIMMUSCLEPARAMS_CACHED  Drop-in replacement for optim_algorithm\optimMuscleParams_os4.m
 % that reuses a refCache built once by buildReferenceCache.m instead of
 % recomputing the (identical, every time) reference-model sampling per call.
@@ -6,7 +6,7 @@ function [scaledModel, SimInfo] = optimMuscleParams_cached(refCache, targModelPa
 % Per muscle this reproduces the original's linear solve and negative-value
 % fallback (lsqnonneg, then the two-stage proportional-tendon fallback)
 % exactly -- same A, b, x -- so results should match optimMuscleParams_os4.m
-% to numerical precision; see code/optimizer/validateOptimizer.m.
+% to numerical precision; see matlab/optimizer/validateOptimizer.m.
 %
 % Returns the scaled Model (OptimalFiberLength/TendonSlackLength updated
 % in-place, matching the original's mutate-and-return behaviour -- caller is
