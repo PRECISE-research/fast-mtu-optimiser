@@ -25,7 +25,7 @@
 %   pipeline since nothing here hardcodes muscle names, but worth knowing if
 %   spot-checking output against Rajagopal's.
 
-projectRoot = 'C:\Users\s5119675\Projects\MTU_discrete_surrogates';
+projectRoot = fileparts(fileparts(fileparts(mfilename('fullpath'))));
 
 cfg.modelName          = 'gait2392';
 cfg.referenceModelPath = fullfile(projectRoot, 'models', 'gait2392.osim');
