@@ -4,7 +4,7 @@
 % to change to point the pipeline (matlab/runTrainingPipeline.m, matlab/fitting/*) at a
 % different model -- see config_gait2392.m for the second example.
 
-projectRoot = 'C:\Users\s5119675\Projects\MTU_discrete_surrogates';
+projectRoot = fileparts(fileparts(fileparts(mfilename('fullpath'))));
 
 cfg.modelName          = 'Rajagopal2023';
 cfg.referenceModelPath = fullfile(projectRoot, 'models', 'RajagopalLaiUhlrich2023.osim');
