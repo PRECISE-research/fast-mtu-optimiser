@@ -17,6 +17,7 @@ import numpy as np
 import opensim as osim
 import pandas as pd
 
+from config.config_catelli import config_catelli
 from config.config_gait2392 import config_gait2392
 from config.config_rajagopal2023 import config_rajagopal2023
 from config.leg_muscles import get_leg_muscle_names
@@ -45,7 +46,7 @@ def optimised_model_mtu(scaled_model, model_type: str, height: float | None = No
                       osim.Model that was itself loaded from a file (its
                       getInputFileName() is used to find "alongside" -- pass
                       a path if you built the Model some other way).
-    model_type     - 'Raja'/'Rajagopal2023' or 'gait2392'.
+    model_type     - 'Raja'/'Rajagopal2023', 'Catelli' or 'gait2392'.
     height, mass   - subject height (m) / mass (kg). Required only if
                       scale_strength is True.
     opt_mtu        - if True (default), sets OptimalFiberLength/TendonSlackLength.
@@ -74,10 +75,13 @@ def optimised_model_mtu(scaled_model, model_type: str, height: float | None = No
 
     if model_type in ("Raja", "Rajagopal2023"):
         cfg = config_rajagopal2023()
+    elif model_type == "Catelli":
+        cfg = config_catelli()
     elif model_type == "gait2392":
         cfg = config_gait2392()
     else:
-        raise ValueError(f"model_type must be 'Raja'/'Rajagopal2023' or 'gait2392', got '{model_type}'.")
+        raise ValueError(
+            f"model_type must be 'Raja'/'Rajagopal2023', 'Catelli' or 'gait2392', got '{model_type}'.")
 
     if isinstance(scaled_model, (str, os.PathLike)):
         input_path = str(scaled_model)
