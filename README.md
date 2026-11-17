@@ -3,9 +3,11 @@
 Replaces two slow, per-subject OpenSim post-scaling processes with fast linear
 regression surrogates fit once per generic model:
 
-1. **Muscle parameter optimization** (the "LucasOptimizer") -- corrects
-   `OptimalFiberLength`/`TendonSlackLength` after a model is scaled, so
-   muscles still operate on a sensible region of the force-length curve.
+1. **Muscle parameter optimization** -- the method of Modenese et al. (2016),
+   which builds on Winby et al. (2008), and is called the "LucasOptimizer" in
+   this repository. It corrects `OptimalFiberLength`/`TendonSlackLength` after
+   a model is scaled, so muscles still operate on a sensible region of the
+   force-length curve.
 2. **Handsfield strength scaling** -- sets `MaxIsometricForce` from subject
    height/mass and Handsfield et al. (2014) muscle-volume regression. This
    one stays a fast, closed-form calculation applied directly (never needed a
@@ -32,6 +34,26 @@ Python equivalent of every command shown here.
 (`minimalDeployment/` is a separate, smaller thing: standalone MATLAB +
 Python scripts that only *apply* an already-fitted model, without the
 OpenSim API or the rest of this repo -- see its own README.)
+
+## Status of the bundled models
+
+| Model | Fitted surrogate | Status |
+|---|---|---|
+| RajagopalLaiUhlrich2023 | `Results/Rajagopal2023/`, `minimalDeployment/` | Fully trained. Recommended for use. |
+| Catelli (high hip flexion) | `Results/Catelli/` (Python config only) | Pilot fit from 20 samples. Not yet validated. |
+| gait2392 | none | Config drafted but not yet run. |
+
+## Requirements
+
+- **MATLAB pipeline:** MATLAB with the OpenSim 4.x API set up, and the
+  Statistics and Machine Learning Toolbox (`fitlm`). The Parallel Computing
+  Toolbox is used by `runTrainingPipeline` (`parfor`); without it, the loop
+  runs serially.
+- **Python pipeline:** the conda environment in
+  [`python/environment.yml`](python/environment.yml) (Python 3.12,
+  OpenSim 4.5.2). See [`python/README.md`](python/README.md).
+- **`minimalDeployment/`:** base MATLAB R2016b or later, or Python 3.9+ with
+  only the standard library. OpenSim is not needed.
 
 ## Repo layout
 
@@ -254,3 +276,34 @@ output; if the schema doesn't match, either generalize the frame-walking in
 `findTransformInBaseFrame()`, not just read one `<translation>`), or
 distribute `matlab/deployment/optimisedModelMTU.m` instead for that model
 (requires the recipient to have OpenSim + this repo).
+
+## Citation
+
+If you use this repository, please cite it (see [`CITATION.cff`](CITATION.cff),
+or GitHub's "Cite this repository" button) together with the methods it
+implements:
+
+- Modenese L, Ceseracciu E, Reggiani M, Lloyd DG (2016). Estimation of
+  musculotendon parameters for scaled and subject specific musculoskeletal
+  models using an optimization technique. *Journal of Biomechanics*
+  49(2):141–148. [doi:10.1016/j.jbiomech.2015.11.006](https://doi.org/10.1016/j.jbiomech.2015.11.006)
+- Winby CR, Lloyd DG, Kirk TB (2008). Evaluation of different analytical
+  methods for subject-specific scaling of musculotendon parameters. *Journal
+  of Biomechanics* 41(8):1682–1688. [doi:10.1016/j.jbiomech.2008.03.008](https://doi.org/10.1016/j.jbiomech.2008.03.008)
+- Handsfield GG, Meyer CH, Hart JM, Abel MF, Blemker SS (2014).
+  Relationships of 35 lower limb muscles to height and body mass quantified
+  using MRI. *Journal of Biomechanics* 47(3):631–638. [doi:10.1016/j.jbiomech.2013.12.002](https://doi.org/10.1016/j.jbiomech.2013.12.002)
+
+Please also cite the OpenSim model you use. The references for each bundled
+model are in [`NOTICE`](NOTICE).
+
+## Licence
+
+The code in this repository is licensed under the
+[Apache License 2.0](LICENSE). The vendored Muscle Parameter Optimization
+Toolbox, the bundled OpenSim models, and the Handsfield coefficients keep their
+own terms, listed in [`NOTICE`](NOTICE).
+
+## Acknowledgements
+
+Developed by Bradley Cornish within PRECISE at Griffith University.

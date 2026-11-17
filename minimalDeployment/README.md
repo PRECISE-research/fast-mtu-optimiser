@@ -1,7 +1,8 @@
 ﻿# MTU Discrete Surrogates -- Minimal Deployment
 
 Apply a pre-fitted linear surrogate to an already-scaled OpenSim model to set
-`OptimalFiberLength`/`TendonSlackLength` (replacing the slow LucasOptimizer)
+`OptimalFiberLength`/`TendonSlackLength` (replacing the slow Modenese et al. (2016)
+muscle parameter optimisation)
 and/or `MaxIsometricForce` (Handsfield strength scaling) -- **without needing
 the OpenSim API or the rest of this repository installed**.
 
@@ -12,8 +13,7 @@ plotting here** -- if you need the diagnostic ROM/fiber-length plots, use
 `matlab/deployment/optimisedModelMTU.m` in the full repo (requires MATLAB +
 OpenSim installed) instead. Everything else -- the regression application and
 Handsfield strength scaling -- is verified to produce **bit-identical**
-results to the full-repo version (cross-checked against real scaled test
-models; see the parent repo's session notes).
+results to the full-repo version (cross-checked against scaled test models).
 
 Currently ships fitted coefficients for **Rajagopal2023** only (`gait2392`
 has not been trained/fit yet in the parent project -- see `Currently

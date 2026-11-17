@@ -1,0 +1,88 @@
+MTU discrete-variable linear surrogates for OpenSim muscle parameter optimisation
+Copyright 2026 Bradley Cornish and contributors
+
+This project's own code and documentation are licensed under the Apache License, Version 2.0 (see LICENSE).
+
+That licence covers only what the contributors own. It grants no rights in the third-party material below, which
+stays under its owners' terms. Keep these notices with the files if you redistribute them, and cite the listed
+publications.
+
+1. Muscle Parameter Optimization Toolbox (Modenese et al.)
+   The files under matlab/vendor/lucas_optimiser/ are unmodified copies of the toolbox
+   (https://simtk.org/projects/opt_muscle_par), and python/opensim_utils/ reimplements two of its algorithms.
+       Copyright (c) 2015 Modenese L., Ceseracciu E., Reggiani M. and Lloyd D.G.
+       Licensed under the Apache License, Version 2.0.
+   See matlab/vendor/lucas_optimiser/NOTICE.txt and python/NOTICE.txt.
+   Cite: Modenese L, Ceseracciu E, Reggiani M, Lloyd DG (2016). Estimation of musculotendon parameters for scaled and
+   subject specific musculoskeletal models using an optimization technique. Journal of Biomechanics 49(2):141-148.
+   doi:10.1016/j.jbiomech.2015.11.006
+
+2. RajagopalLaiUhlrich2023 OpenSim model
+   models/RajagopalLaiUhlrich2023.osim, minimalDeployment/coefficients/Rajagopal2023/referenceModel.osim, and
+   matlab/scaled_test.osim (a scaled copy used as a test input) derive from the Rajagopal et al. (2016) full-body
+   model (https://simtk.org/projects/full_body), with the Lai et al. (2017) and Uhlrich et al. (2022)
+   modifications and a change to fibre damping by P. van den Bos. The full-body model is published under this
+   licence:
+
+       Copyright (c) 2015, Stanford University
+
+       Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+       documentation files (the "Software"), to deal in the Software without restriction, including without
+       limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+       the Software, and to permit persons to whom the Software is furnished to do so, subject to the following
+       conditions:
+
+       The above copyright notice and this permission notice shall be included in all copies or substantial
+       portions of the Software.
+
+       THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+       TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+       THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+       CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+       DEALINGS IN THE SOFTWARE.
+
+   Cite:
+   - Rajagopal A, Dembia CL, DeMers MS, Delp DD, Hicks JL, Delp SL (2016). Full-body musculoskeletal model for
+     muscle-driven simulation of human gait. IEEE Transactions on Biomedical Engineering 63(10):2068-2079.
+     doi:10.1109/TBME.2016.2586891
+   - Lai AKM, Arnold AS, Wakeling JM (2017). Why are antagonist muscles co-activated in my simulation? A
+     musculoskeletal model for analysing human locomotor tasks. Annals of Biomedical Engineering 45(12):2762-2774.
+     doi:10.1007/s10439-017-1920-7
+   - Uhlrich SD, Jackson RW, Seth A, Kolesar JA, Delp SL (2022). Muscle coordination retraining inspired by
+     musculoskeletal simulations reduces knee contact force. Scientific Reports 12:9842.
+     doi:10.1038/s41598-022-13386-9
+
+3. Catelli high hip flexion OpenSim model
+   models/Catelli.osim is from https://simtk.org/projects/high-hip-flex, published under this licence:
+
+       Copyright (c) 2016, Stanford University
+
+       Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+       documentation files (the "Software"), to deal in the Software without restriction, including without
+       limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+       the Software, and to permit persons to whom the Software is furnished to do so, subject to the following
+       conditions:
+
+       The above copyright notice and this permission notice shall be included in all copies or substantial
+       portions of the Software.
+
+       THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+       TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+       THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+       CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+       DEALINGS IN THE SOFTWARE.
+
+   Cite: Catelli DS, Wesseling M, Jonkers I, Lamontagne M (2019). A musculoskeletal model customized for squatting
+   task. Computer Methods in Biomechanics and Biomedical Engineering 22(1):21-24. doi:10.1080/10255842.2018.1523396
+
+4. gait2392 OpenSim model
+   models/gait2392.osim is distributed with OpenSim under the Creative Commons Attribution 3.0 licence
+   (https://creativecommons.org/licenses/by/3.0/), as stated in the model's <credits>. The credits and the
+   publications to cite are in the file header.
+
+5. Handsfield et al. (2014) regression coefficients
+   handsfieldCoefficients/*.xlsx and minimalDeployment/coefficients/*/handsfieldRegressionCoefficients.csv hold the
+   published muscle-volume regression values, mapped to each model's muscle names.
+   Cite: Handsfield GG, Meyer CH, Hart JM, Abel MF, Blemker SS (2014). Relationships of 35 lower limb muscles to
+   height and body mass quantified using MRI. Journal of Biomechanics 47(3):631-638.
+   doi:10.1016/j.jbiomech.2013.12.002
