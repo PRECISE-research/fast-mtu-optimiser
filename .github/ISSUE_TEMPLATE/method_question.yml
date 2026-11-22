@@ -1,0 +1,15 @@
+name: Method question
+description: A question about the surrogate method, the fitted models, or adding a new OpenSim model.
+labels: ["question"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: What you have already tried
+      description: Relevant documentation you have read, or commands you have run.

@@ -1,0 +1,57 @@
+{
+  "modelName": "Rajagopal2023",
+  "referenceModelFile": "referenceModel.osim",
+  "mtuCoefficientsFile": "MTU_muscle_coefficients.csv",
+  "handsfieldCoeffFile": "handsfieldRegressionCoefficients.csv",
+  "contralateralSuffix": {
+    "right": "_r",
+    "left": "_l"
+  },
+  "scaleGroups": [
+    {
+      "name": "pelvis_X",
+      "axis": "X",
+      "measureJoint": "hip_r",
+      "measureFrame": "parent"
+    },
+    {
+      "name": "pelvis_Y",
+      "axis": "Y",
+      "measureJoint": "hip_r",
+      "measureFrame": "parent"
+    },
+    {
+      "name": "pelvis_Z",
+      "axis": "Z",
+      "measureJoint": "hip_r",
+      "measureFrame": "parent"
+    },
+    {
+      "name": "femur_r",
+      "axis": "XYZ",
+      "measureJoint": "walker_knee_r",
+      "measureFrame": "parent"
+    },
+    {
+      "name": "tibia_r",
+      "axis": "XYZ",
+      "measureJoint": "ankle_r",
+      "measureFrame": "parent"
+    },
+    {
+      "name": "foot_r",
+      "axis": "XYZ",
+      "measureJoint": "mtp_r",
+      "measureFrame": "parent"
+    }
+  ],
+  "scaleColumnOrder": [
+    "pelvis_X",
+    "pelvis_Y",
+    "pelvis_Z",
+    "femur_r",
+    "tibia_r",
+    "foot_r"
+  ],
+  "N_eval": 12
+}

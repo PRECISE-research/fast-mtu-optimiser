@@ -1,0 +1,14 @@
+# Claude Code session tooling state -- not part of the project
+.claude/
+
+# OpenSim's own log output -- regenerates on every Model load, pure noise
+opensim.log
+**/opensim.log
+
+# MATLAB
+*.asv
+*.m~
+
+# Python
+__pycache__/
+*.pyc

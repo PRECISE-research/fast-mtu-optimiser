@@ -1,0 +1,35 @@
+# Conda environment for the Python port of the MTU discrete-surrogates
+# pipeline (python/). Creates a NEW environment named
+# "mtu-surrogates-opensim" -- this does not touch any existing environment.
+#
+# Create it with:
+#   conda env create -f python/environment.yml
+# Update it later (after editing this file) with:
+#   conda env update -f python/environment.yml --prune
+#
+# Version/channel choices here mirror a separately-maintained, already-working
+# OpenSim conda environment on this machine ("theia2sim-opensim", used for an
+# unrelated project) rather than picking versions from scratch: opensim's
+# conda-forge/opensim-org build is compiled against a specific numpy ABI
+# (the "py312np20" build string below means "Python 3.12, built against the
+# numpy 2.0 ABI"), so numpy's version is NOT just a preference -- pinning it
+# away from what opensim was built against is the most common cause of the
+# import-time crashes / dependency solver failures that make OpenSim+Python
+# environments fiddly. If you ever need to add packages to this file, prefer
+# `conda install -n mtu-surrogates-opensim <pkg> -c conda-forge` over pip
+# where possible, and re-solve/test rather than hand-editing version pins.
+name: mtu-surrogates-opensim
+channels:
+  - opensim-org
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.12
+  - opensim=4.5.2
+  - numpy=2.0.*
+  - pandas>=2.2,<4
+  - scipy>=1.13
+  - statsmodels>=0.14
+  - matplotlib>=3.8
+  - openpyxl>=3.1
+  - pip

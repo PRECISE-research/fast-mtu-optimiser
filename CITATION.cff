@@ -1,0 +1,70 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, together with the methods it implements (listed under references)."
+title: "MTU discrete-variable linear surrogates for OpenSim muscle parameter optimisation"
+type: software
+authors:
+  - family-names: "Cornish"
+    given-names: "Bradley"
+repository-code: "https://github.com/PRECISE-research/fast_MTU_optimiser"
+license: "Apache-2.0"
+keywords:
+  - OpenSim
+  - musculoskeletal modelling
+  - muscle parameter optimisation
+  - surrogate model
+  - biomechanics
+references:
+  - type: article
+    title: "Estimation of musculotendon parameters for scaled and subject specific musculoskeletal models using an optimization technique"
+    authors:
+      - family-names: "Modenese"
+        given-names: "Luca"
+      - family-names: "Ceseracciu"
+        given-names: "Elena"
+      - family-names: "Reggiani"
+        given-names: "Monica"
+      - family-names: "Lloyd"
+        given-names: "David G."
+    journal: "Journal of Biomechanics"
+    volume: 49
+    issue: 2
+    start: 141
+    end: 148
+    year: 2016
+    doi: "10.1016/j.jbiomech.2015.11.006"
+  - type: article
+    title: "Evaluation of different analytical methods for subject-specific scaling of musculotendon parameters"
+    authors:
+      - family-names: "Winby"
+        given-names: "C. R."
+      - family-names: "Lloyd"
+        given-names: "David G."
+      - family-names: "Kirk"
+        given-names: "T. B."
+    journal: "Journal of Biomechanics"
+    volume: 41
+    issue: 8
+    start: 1682
+    end: 1688
+    year: 2008
+    doi: "10.1016/j.jbiomech.2008.03.008"
+  - type: article
+    title: "Relationships of 35 lower limb muscles to height and body mass quantified using MRI"
+    authors:
+      - family-names: "Handsfield"
+        given-names: "Geoffrey G."
+      - family-names: "Meyer"
+        given-names: "Craig H."
+      - family-names: "Hart"
+        given-names: "Joseph M."
+      - family-names: "Abel"
+        given-names: "Mark F."
+      - family-names: "Blemker"
+        given-names: "Silvia S."
+    journal: "Journal of Biomechanics"
+    volume: 47
+    issue: 3
+    start: 631
+    end: 638
+    year: 2014
+    doi: "10.1016/j.jbiomech.2013.12.002"
