@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: "Cornish"
     given-names: "Bradley"
-repository-code: "https://github.com/PRECISE-research/fast_MTU_optimiser"
+repository-code: "https://github.com/PRECISE-research/fast-mtu-optimiser"
 license: "Apache-2.0"
 keywords:
   - OpenSim

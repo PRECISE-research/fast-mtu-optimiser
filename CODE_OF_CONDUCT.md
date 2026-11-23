@@ -12,6 +12,6 @@ good faith deserves an answer in good faith.
 ## Reporting
 
 Report unacceptable behaviour privately through GitHub's private reporting
-workflow ([Report a vulnerability](https://github.com/PRECISE-research/fast_MTU_optimiser/security/advisories/new)).
+workflow ([Report a vulnerability](https://github.com/PRECISE-research/fast-mtu-optimiser/security/advisories/new)).
 Reports are handled confidentially. Maintainers may remove comments, commits,
 issues, and pull requests that breach this code, and may block repeat offenders.
