@@ -156,8 +156,13 @@ if optMTU
     applyPerLegRegression(model, mtuTable, muscleNamesRight, cfg, scaleFactors);
 end
 
+% Strength scaling needs no fitted surrogate, so it covers every muscle the
+% Handsfield table has a row for -- including ones cfg.excludeMuscles keeps
+% out of the optimiser.
+strengthMuscleNames = {};
 if scaleStrength
-    scaleStrengthHandsfield(cfg, model, height, mass, [muscleNamesRight, muscleNamesLeft]);
+    strengthMuscleNames = muscleNamesWithHandsfieldRow(cfg, model);
+    scaleStrengthHandsfield(cfg, model, height, mass, strengthMuscleNames);
 end
 
 [folder, baseName, ext] = fileparts(inputPath);
@@ -168,10 +173,19 @@ fprintf('Wrote %s\n', outputPath);
 diagDir = fullfile(folder, [baseName, suffix, '_diagnostics']);
 if ~isfolder(diagDir), mkdir(diagDir); end
 
+% Each property is reported for the muscles that step touched.
+mtuMuscleNames = [muscleNamesRight, muscleNamesLeft];
 propsToReport = {};
-if optMTU, propsToReport = [propsToReport, {'Fopt', 'Tsl'}]; end
-if scaleStrength, propsToReport = [propsToReport, {'MaxIso'}]; end
-writeChangeReport(diagDir, [muscleNamesRight, muscleNamesLeft], propsToReport, originalModel, model);
+propMuscles = {};
+if optMTU
+    propsToReport = [propsToReport, {'Fopt', 'Tsl'}];
+    propMuscles = [propMuscles, {mtuMuscleNames, mtuMuscleNames}];
+end
+if scaleStrength
+    propsToReport = [propsToReport, {'MaxIso'}];
+    propMuscles = [propMuscles, {strengthMuscleNames}];
+end
+writeChangeReport(diagDir, propsToReport, propMuscles, originalModel, model);
 
 if plotResults
     plotROMFiberLengths(diagDir, model, originalModel, muscleNamesRight, cfg);
@@ -257,7 +271,16 @@ switch propName
 end
 end
 
-function writeChangeReport(diagDir, muscleNames, propsToReport, originalModel, newModel)
+function writeChangeReport(diagDir, propsToReport, propMuscles, originalModel, newModel)
+% propMuscles{p}: the muscles propsToReport{p} is reported for.
+muscleNames = {};
+for p = 1:numel(propMuscles)
+    for i = 1:numel(propMuscles{p})
+        if ~ismember(propMuscles{p}{i}, muscleNames)
+            muscleNames{end+1} = propMuscles{p}{i}; %#ok<AGROW>
+        end
+    end
+end
 reportPath = fullfile(diagDir, 'changeReport.txt');
 fid = fopen(reportPath, 'w');
 fprintf(fid, 'optimisedModelMTU change report -- %s\n', datestr(now));
@@ -267,6 +290,7 @@ for i = 1:numel(muscleNames)
     muscleName = muscleNames{i};
     for p = 1:numel(propsToReport)
         propName = propsToReport{p};
+        if ~ismember(muscleName, propMuscles{p}), continue; end
         origVal = getMuscleProperty(originalModel, muscleName, propName);
         newVal = getMuscleProperty(newModel, muscleName, propName);
 

@@ -122,9 +122,12 @@ def optimise_model_mtu(scaled_model_path, model_type, height=None, mass=None,
         coeff_rows = _read_coeff_table(mtu_coeff_path)
         _apply_per_leg_regression(scaled_forceset, coeff_rows, muscle_names_right, cfg, scale_factors)
 
+    # Strength scaling needs no fitted surrogate, so it covers every muscle the Handsfield table
+    # has a row for -- including ones the MTU table leaves out (cfg's excludeMuscles).
+    strength_muscle_names = []
     if scale_strength:
-        _apply_strength_scaling(model_dir, cfg, scaled_forceset, height, mass,
-                                 muscle_names_right + muscle_names_left)
+        strength_muscle_names = _muscle_names_with_handsfield_row(model_dir, cfg, scaled_forceset)
+        _apply_strength_scaling(model_dir, cfg, scaled_forceset, height, mass, strength_muscle_names)
 
     folder, filename = os.path.split(scaled_model_path)
     base_name, ext = os.path.splitext(filename)
@@ -137,13 +140,13 @@ def optimise_model_mtu(scaled_model_path, model_type, height=None, mass=None,
     diag_dir = os.path.join(folder, f"{base_name}{suffix}_diagnostics")
     os.makedirs(diag_dir, exist_ok=True)
 
-    props_to_report = []
+    # Each property is reported for the muscles that step touched.
+    muscles_by_prop = {}
     if opt_mtu:
-        props_to_report += ["Fopt", "Tsl"]
+        muscles_by_prop["Fopt"] = muscles_by_prop["Tsl"] = muscle_names_right + muscle_names_left
     if scale_strength:
-        props_to_report += ["MaxIso"]
-    _write_change_report(diag_dir, muscle_names_right + muscle_names_left,
-                          props_to_report, orig_forceset, scaled_forceset)
+        muscles_by_prop["MaxIso"] = strength_muscle_names
+    _write_change_report(diag_dir, muscles_by_prop, orig_forceset, scaled_forceset)
 
 
 # ======================================================================
@@ -311,6 +314,20 @@ def _get_muscle_property(forceset, muscle_name, prop):
 # version does)
 # ======================================================================
 
+def _muscle_names_with_handsfield_row(model_dir, cfg, forceset):
+    """Every muscle in the model that the Handsfield coefficient table has a row for, in model
+    order. A muscle with no row (a torso muscle, say) keeps its force."""
+    hf_path = os.path.join(model_dir, cfg["handsfieldCoeffFile"])
+    with open(hf_path, newline="") as f:
+        hf_names = {r["MuscleNames"].strip().strip("'\"") for r in csv.DictReader(f)}
+    names = []
+    for el in forceset.iter():
+        name = el.get("name")
+        if name in hf_names and name not in names and el.find("max_isometric_force") is not None:
+            names.append(name)
+    return names
+
+
 def _apply_strength_scaling(model_dir, cfg, forceset, height, mass, muscle_names):
     hf_path = os.path.join(model_dir, cfg["handsfieldCoeffFile"])
     with open(hf_path, newline="") as f:
@@ -402,13 +419,17 @@ def _recalculate_muscle_volumes_portable(m_info, tV):
 # Reporting
 # ======================================================================
 
-def _write_change_report(diag_dir, muscle_names, props_to_report, orig_forceset, new_forceset):
+def _write_change_report(diag_dir, muscles_by_prop, orig_forceset, new_forceset):
+    """muscles_by_prop: property -> the muscles it is reported for."""
     report_path = os.path.join(diag_dir, "changeReport.txt")
     lines = [f"optimiseModelMTU change report -- {datetime.datetime.now():%d-%b-%Y %H:%M:%S}",
              f"{'Muscle':<20} {'Prop':<8} {'Change':>10} {'Original':>14} {'Optimised':>14}"]
 
+    muscle_names = list(dict.fromkeys(n for names in muscles_by_prop.values() for n in names))
     for muscle_name in muscle_names:
-        for prop in props_to_report:
+        for prop, prop_muscles in muscles_by_prop.items():
+            if muscle_name not in prop_muscles:
+                continue
             orig_val = _get_muscle_property(orig_forceset, muscle_name, prop)
             new_val = _get_muscle_property(new_forceset, muscle_name, prop)
 

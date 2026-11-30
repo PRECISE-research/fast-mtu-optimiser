@@ -94,7 +94,11 @@ Use `--no-opt-mtu` / `--no-scale-strength` to disable either step; run
 `<input name>[_optN<N_eval>][_strengthAdj].osim` is written next to the input
 file (e.g. `subject01_scaled_optN12_strengthAdj.osim`), plus a
 `<output name>_diagnostics/changeReport.txt` listing the before/after value
-and % change for every muscle (both legs) and property actually touched, e.g.:
+and % change for every muscle (both legs) and property actually touched.
+`Fopt`/`Tsl` are set for the muscles the fitted coefficients cover;
+`MaxIso` for every muscle the Handsfield coefficients have a row for, which
+for Rajagopal2023 includes the long toe flexors and extensors (`edl`, `ehl`,
+`fdl`, `fhl`) that the surrogate was not fitted for. E.g.:
 
 ```
 glmax1_r             Fopt          +2.1%       0.121101       0.123622

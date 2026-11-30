@@ -23,7 +23,7 @@ from config.config_rajagopal2023 import config_rajagopal2023
 from config.leg_muscles import get_leg_muscle_names
 from deployment.infer_scale_factors import infer_scale_factors
 from optimizer.group_muscles_by_joints import group_muscles_by_joints
-from strength.scale_strength_handsfield import scale_strength_handsfield
+from strength.scale_strength_handsfield import muscle_names_with_handsfield_row, scale_strength_handsfield
 
 
 def optimised_model_mtu(scaled_model, model_type: str, height: float | None = None,
@@ -125,8 +125,12 @@ def optimised_model_mtu(scaled_model, model_type: str, height: float | None = No
         mtu_table = _read_coeff_table(mtu_file)
         _apply_per_leg_regression(model, mtu_table, muscle_names_right, cfg, scale_factors)
 
+    # Strength scaling needs no fitted surrogate, so it covers every muscle the Handsfield table
+    # has a row for -- including ones cfg.exclude_muscles keeps out of the optimiser.
+    strength_muscle_names = []
     if scale_strength:
-        scale_strength_handsfield(cfg, model, height, mass, muscle_names_right + muscle_names_left)
+        strength_muscle_names = muscle_names_with_handsfield_row(cfg, model)
+        scale_strength_handsfield(cfg, model, height, mass, strength_muscle_names)
 
     folder, filename = os.path.split(input_path)
     base_name, ext = os.path.splitext(filename)
@@ -137,13 +141,13 @@ def optimised_model_mtu(scaled_model, model_type: str, height: float | None = No
     diag_dir = os.path.join(folder, f"{base_name}{suffix}_diagnostics")
     os.makedirs(diag_dir, exist_ok=True)
 
-    props_to_report = []
+    # Each property is reported for the muscles that step touched.
+    muscles_by_prop = {}
     if opt_mtu:
-        props_to_report += ["Fopt", "Tsl"]
+        muscles_by_prop["Fopt"] = muscles_by_prop["Tsl"] = muscle_names_right + muscle_names_left
     if scale_strength:
-        props_to_report += ["MaxIso"]
-    _write_change_report(diag_dir, muscle_names_right + muscle_names_left,
-                          props_to_report, original_model, model)
+        muscles_by_prop["MaxIso"] = strength_muscle_names
+    _write_change_report(diag_dir, muscles_by_prop, original_model, model)
 
     if plot_results:
         _plot_rom_fiber_lengths(diag_dir, model, original_model, muscle_names_right, cfg)
@@ -227,14 +231,18 @@ def _get_muscle_property(model, muscle_name: str, prop_name: str) -> float:
 # Reporting
 # ======================================================================
 
-def _write_change_report(diag_dir: str, muscle_names: list[str], props_to_report: list[str],
+def _write_change_report(diag_dir: str, muscles_by_prop: dict[str, list[str]],
                           original_model, new_model):
+    """muscles_by_prop: property -> the muscles it is reported for."""
     report_path = os.path.join(diag_dir, "changeReport.txt")
     lines = [f"optimised_model_mtu change report -- {datetime.datetime.now():%d-%b-%Y %H:%M:%S}",
              f"{'Muscle':<20} {'Prop':<8} {'Change':>10} {'Original':>14} {'Optimised':>14}"]
 
+    muscle_names = list(dict.fromkeys(n for names in muscles_by_prop.values() for n in names))
     for muscle_name in muscle_names:
-        for prop_name in props_to_report:
+        for prop_name, prop_muscles in muscles_by_prop.items():
+            if muscle_name not in prop_muscles:
+                continue
             orig_val = _get_muscle_property(original_model, muscle_name, prop_name)
             new_val = _get_muscle_property(new_model, muscle_name, prop_name)
 

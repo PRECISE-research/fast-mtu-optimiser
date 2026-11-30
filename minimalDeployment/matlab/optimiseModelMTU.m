@@ -128,8 +128,12 @@ if optMTU
     applyPerLegRegression(scaledForceSet, coefTable, muscleNamesRight, cfg, scaleFactors);
 end
 
+% Strength scaling needs no fitted surrogate, so it covers every muscle the Handsfield table has
+% a row for -- including ones the MTU table leaves out (cfg's excludeMuscles).
+strengthMuscleNames = {};
 if scaleStrength
-    applyStrengthScaling(modelDir, cfg, scaledForceSet, height, mass, [muscleNamesRight; muscleNamesLeft]);
+    strengthMuscleNames = muscleNamesWithHandsfieldRow(modelDir, cfg, scaledForceSet);
+    applyStrengthScaling(modelDir, cfg, scaledForceSet, height, mass, strengthMuscleNames);
 end
 
 [folder, baseName, ext] = fileparts(scaledModelPath);
@@ -140,10 +144,19 @@ fprintf('Wrote %s\n', outputPath);
 diagDir = fullfile(folder, [baseName, suffix, '_diagnostics']);
 if ~isfolder(diagDir), mkdir(diagDir); end
 
+% Each property is reported for the muscles that step touched.
+mtuMuscleNames = [muscleNamesRight; muscleNamesLeft];
 propsToReport = {};
-if optMTU, propsToReport = [propsToReport, {'Fopt', 'Tsl'}]; end
-if scaleStrength, propsToReport = [propsToReport, {'MaxIso'}]; end
-writeChangeReport(diagDir, [muscleNamesRight; muscleNamesLeft], propsToReport, origForceSet, scaledForceSet);
+propMuscles = {};
+if optMTU
+    propsToReport = [propsToReport, {'Fopt', 'Tsl'}];
+    propMuscles = [propMuscles, {mtuMuscleNames, mtuMuscleNames}];
+end
+if scaleStrength
+    propsToReport = [propsToReport, {'MaxIso'}];
+    propMuscles = [propMuscles, {strengthMuscleNames}];
+end
+writeChangeReport(diagDir, propsToReport, propMuscles, origForceSet, scaledForceSet);
 
 end
 
@@ -308,6 +321,25 @@ end
 % version does)
 % ======================================================================
 
+function names = muscleNamesWithHandsfieldRow(modelDir, cfg, forceSet)
+% Every muscle in the model that the Handsfield coefficient table has a row
+% for, in model order. A muscle with no row (a torso muscle, say) keeps its
+% force.
+hf = readtable(fullfile(modelDir, cfg.handsfieldCoeffFile), 'VariableNamingRule', 'preserve');
+coeffNames = cellstr(strtrim(string(hf.MuscleNames)));
+names = {};
+all = forceSet.getElementsByTagName('*');
+for i = 0:all.getLength()-1
+    item = all.item(i);
+    if ~item.hasAttribute('name'), continue; end
+    name = char(item.getAttribute('name'));
+    if ismember(name, coeffNames) && ~ismember(name, names) ...
+            && item.getElementsByTagName('max_isometric_force').getLength() > 0
+        names{end+1, 1} = name; %#ok<AGROW>
+    end
+end
+end
+
 function applyStrengthScaling(modelDir, cfg, forceSet, height, mass, muscleNames)
 hf = readtable(fullfile(modelDir, cfg.handsfieldCoeffFile), 'VariableNamingRule', 'preserve');
 coeffNames = strtrim(string(hf.MuscleNames));
@@ -394,7 +426,16 @@ end
 % Reporting
 % ======================================================================
 
-function writeChangeReport(diagDir, muscleNames, propsToReport, origForceSet, newForceSet)
+function writeChangeReport(diagDir, propsToReport, propMuscles, origForceSet, newForceSet)
+% propMuscles{p}: the muscles propsToReport{p} is reported for.
+muscleNames = {};
+for p = 1:numel(propMuscles)
+    for i = 1:numel(propMuscles{p})
+        if ~ismember(propMuscles{p}{i}, muscleNames)
+            muscleNames{end+1} = propMuscles{p}{i}; %#ok<AGROW>
+        end
+    end
+end
 reportPath = fullfile(diagDir, 'changeReport.txt');
 fid = fopen(reportPath, 'w');
 fprintf(fid, 'optimiseModelMTU change report -- %s\n', datestr(now));
@@ -404,6 +445,7 @@ for i = 1:numel(muscleNames)
     muscleName = muscleNames{i};
     for p = 1:numel(propsToReport)
         propName = propsToReport{p};
+        if ~ismember(muscleName, propMuscles{p}), continue; end
         origVal = getMuscleProperty(origForceSet, muscleName, propName);
         newVal = getMuscleProperty(newForceSet, muscleName, propName);
 

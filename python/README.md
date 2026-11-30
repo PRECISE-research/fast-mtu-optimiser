@@ -169,9 +169,11 @@ use `config/config_gait2392.py` as a worked example alongside
    file (`MuscleNames`/`b1`/`b2` columns) matching this model's muscle
    naming. Needed for strength scaling (not for `opt_mtu` alone).
 3. **`muscle_suffix`** -- right-leg name suffix (usually `'_r'`).
-4. **`exclude_muscles`** -- right-leg muscle names to skip entirely, e.g.
-   ones whose wrapping/geometry you don't trust for the optimizer's grid
-   sampling. Empty by default.
+4. **`exclude_muscles`** -- right-leg muscle names to keep out of the
+   optimizer, and so out of training, fitting and `opt_mtu`, e.g. ones
+   whose wrapping/geometry you don't trust for the optimizer's grid
+   sampling. Empty by default. Strength scaling does not use this list: it
+   covers every muscle the Handsfield coefficients file has a row for.
 5. **`scale_groups`** -- one entry per independently-sampled scale factor:
    `name`, `bodies` (OpenSim body names it's applied to), `axis` (`'X'`/
    `'Y'`/`'Z'` for an anisotropic single-axis factor like the pelvis,
