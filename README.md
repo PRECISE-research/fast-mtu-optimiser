@@ -181,9 +181,11 @@ nothing else. Use `matlab/config/config_gait2392.m` as a second worked example
    one doesn't already exist for the new model, it needs sourcing/deriving
    first -- strength scaling can't run without it (though `optMTU` alone can).
 3. **`muscleSuffix`** -- right-leg name suffix (usually `'_r'`).
-4. **`excludeMuscles`** -- right-leg muscle names (this suffix) to skip
-   entirely, e.g. ones whose wrapping/geometry you don't trust for the
-   optimizer's grid sampling. Empty by default.
+4. **`excludeMuscles`** -- right-leg muscle names (this suffix) to keep out
+   of the optimizer, and so out of training, fitting and `optMTU`, e.g. ones
+   whose wrapping/geometry you don't trust for the optimizer's grid
+   sampling. Empty by default. Strength scaling does not use this list: it
+   covers every muscle the Handsfield coefficients file has a row for.
 5. **`scaleGroups`** -- one entry per independently-sampled scale factor:
    `name`, `bodies` (OpenSim body names it's applied to), `axis` (`'X'`/`'Y'`/`'Z'`
    for an anisotropic single-axis factor like the pelvis, `'XYZ'` for an

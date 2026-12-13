@@ -108,9 +108,10 @@ def config_rajagopal2023() -> Config:
         handsfield_coeff_file=str(
             project_root / "handsfieldCoefficients" / "handsfieldRegressionCoefficients_Rajagopal.xlsx"),
         muscle_suffix="_r",
-        # Right-leg muscle names to skip entirely (by their '_r' name) --
-        # excluded from training data generation, fitting, AND
-        # optimised_model_mtu.py (both legs).
+        # Right-leg muscle names to keep out of the optimiser (by their '_r'
+        # name) -- excluded from training data generation, fitting, AND
+        # optimised_model_mtu.py's opt_mtu (both legs). Strength scaling
+        # still covers them (strength.muscle_names_with_handsfield_row).
         exclude_muscles=["edl_r", "ehl_r", "fdl_r", "fhl_r"],
         scale_groups=scale_groups,
         contralateral_suffix=ContralateralSuffix(right="_r", left="_l"),

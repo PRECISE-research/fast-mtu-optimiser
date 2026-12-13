@@ -12,6 +12,26 @@ def _clean_coeff_names(series: pd.Series) -> pd.Series:
             .str.replace('"', "", regex=False))
 
 
+def _read_coeff_table(cfg) -> pd.DataFrame:
+    if cfg.handsfield_coeff_file.lower().endswith(".xlsx"):
+        return pd.read_excel(cfg.handsfield_coeff_file)
+    return pd.read_csv(cfg.handsfield_coeff_file)
+
+
+def muscle_names_with_handsfield_row(cfg, model) -> list[str]:
+    """Port of matlab/strength/muscleNamesWithHandsfieldRow.m.
+
+    Every muscle in model that the Handsfield coefficient table has a row
+    for, in model order. This is what deployment strength-scales: the step
+    needs no fitted surrogate, so a muscle in cfg.exclude_muscles is still
+    covered. A muscle with no row (a torso muscle, say) keeps its force.
+    """
+    coeff_names = set(_clean_coeff_names(_read_coeff_table(cfg)["MuscleNames"]))
+    muscles = model.getMuscles()
+    names = [muscles.get(i).getName() for i in range(muscles.getSize())]
+    return [name for name in names if name in coeff_names]
+
+
 def scale_strength_handsfield(cfg, model, height: float, mass: float, muscle_names: list[str]):
     """Handsfield et al. (2014) muscle-volume-based strength scaling.
 
@@ -27,10 +47,7 @@ def scale_strength_handsfield(cfg, model, height: float, mass: float, muscle_nam
     trimming/stripping stray quote characters (gait2392's Handsfield xlsx
     has names like "''glut_med1_r''").
     """
-    if cfg.handsfield_coeff_file.lower().endswith(".xlsx"):
-        coeff_table = pd.read_excel(cfg.handsfield_coeff_file)
-    else:
-        coeff_table = pd.read_csv(cfg.handsfield_coeff_file)
+    coeff_table = _read_coeff_table(cfg)
     coeff_names = _clean_coeff_names(coeff_table["MuscleNames"]).to_numpy()
     b1_all = coeff_table["b1"].to_numpy()
     b2_all = coeff_table["b2"].to_numpy()

@@ -14,9 +14,10 @@ cfg.handsfieldCoeffFile = fullfile(projectRoot, 'handsfieldCoefficients', 'hands
 % Right-leg muscle name suffix used to select the muscle subset to process.
 cfg.muscleSuffix = '_r';
 
-% Right-leg muscle names to skip entirely (by their '_r' name) -- excluded
-% from training data generation, fitting, AND optimisedModelMTU.m (both legs)
-% since everything goes through matlab/config/getLegMuscleNames.m. Empty by
+% Right-leg muscle names to keep out of the optimiser (by their '_r' name) --
+% excluded from training data generation, fitting, AND optimisedModelMTU.m's
+% optMTU (both legs), since those go through matlab/config/getLegMuscleNames.m.
+% Strength scaling still covers them (matlab/strength/muscleNamesWithHandsfieldRow.m). Empty by
 % default (process every leg muscle). Example: cfg.excludeMuscles = {'edl_r','ehl_r'};
 cfg.excludeMuscles = {'edl_r','ehl_r','fdl_r','fhl_r'};
 
